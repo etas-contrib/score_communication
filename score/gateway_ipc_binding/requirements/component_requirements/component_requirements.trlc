@@ -1,0 +1,44 @@
+/********************************************************************************
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation
+ *
+ * See the NOTICE file(s) distributed with this work for additional
+ * information regarding copyright ownership.
+ *
+ * This program and the accompanying materials are made available under the
+ * terms of the Apache License Version 2.0 which is available at
+ * https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ ********************************************************************************/
+package GatewayIpcBinding
+
+import ScoreReq
+import SomeipGateway
+
+ScoreReq.CompReq CR_GatewayIpcBinding_ConnectsServiceConnectors {
+    description = "When a configured service is offered on one side of the IPC connection, the binding shall make it available to SOCom clients on the other side, and make it unavailable when the service stops being offered."
+    safety = ScoreReq.Asil.B
+    derived_from = [SomeipGateway.FEAT_SomeipServiceIdentityAndDiscovery@1]
+    version = 1
+}
+
+ScoreReq.CompReq CR_GatewayIpcBinding_PropagatesSubscriptions {
+    description = "A subscription or unsubscription to a bridged SOCom event on one peer shall be propagated to the corresponding server connector on the other peer."
+    safety = ScoreReq.Asil.B
+    derived_from = [SomeipGateway.FEAT_SomeipEventTransport@1]
+    version = 1
+}
+
+ScoreReq.CompReq CR_GatewayIpcBinding_ForwardsEventPayloads {
+    description = "When an event is updated on a bridged SOCom server connector, the binding shall deliver the same payload bytes to subscribed clients on the remote peer."
+    safety = ScoreReq.Asil.B
+    derived_from = [SomeipGateway.FEAT_SomeipEventTransport@1]
+    version = 1
+}
+
+ScoreReq.CompReq CR_GatewayIpcBinding_NoExceptionsAndErrorReporting {
+    description = "The Gateway IPC Binding shall report invalid service configurations, sample layout mismatches, and mw::com setup or allocation failures via score::Result error codes or explicit failure return values without throwing C++ exceptions."
+    safety = ScoreReq.Asil.B
+    derived_from = [SomeipGateway.FEAT_SomeipNoExceptions@1]
+    version = 1
+}

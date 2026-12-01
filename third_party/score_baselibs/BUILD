@@ -15,9 +15,33 @@ load(":score_baselibs_stub.bzl", "score_baselibs_stub")
 
 exports_files(["restore_qnx8_poll_workaround.patch"])
 
-# Certified-scope stubs for score_baselibs dependencies used by mw_com.
+# Certified-scope stubs for score_baselibs dependencies used by communication SEooCs.
 # Each stub declares the scope of one package group so the dependable_element
 # validation does not emit "Not in certified scope" warnings.
+
+score_baselibs_stub(
+    name = "analysis_tracing",
+    scope_path = "@score_baselibs//score/analysis/tracing:__subpackages__",
+    visibility = ["//:__subpackages__"],
+)
+
+score_baselibs_stub(
+    name = "bitmanipulation",
+    scope_path = "@score_baselibs//score/bitmanipulation:__subpackages__",
+    visibility = ["//:__subpackages__"],
+)
+
+score_baselibs_stub(
+    name = "compiler_warnings",
+    scope_path = "@score_baselibs//score/quality/compiler_warnings:__subpackages__",
+    visibility = ["//:__subpackages__"],
+)
+
+score_baselibs_stub(
+    name = "concurrency",
+    scope_path = "@score_baselibs//score/concurrency:__subpackages__",
+    visibility = ["//:__subpackages__"],
+)
 
 score_baselibs_stub(
     name = "containers",
@@ -26,8 +50,32 @@ score_baselibs_stub(
 )
 
 score_baselibs_stub(
+    name = "filesystem",
+    scope_path = "@score_baselibs//score/filesystem:__subpackages__",
+    visibility = ["//:__subpackages__"],
+)
+
+score_baselibs_stub(
     name = "futurecpp",
     scope_path = "@score_baselibs//score/language/futurecpp:__subpackages__",
+    visibility = ["//:__subpackages__"],
+)
+
+score_baselibs_stub(
+    name = "json",
+    scope_path = "@score_baselibs//score/json:__subpackages__",
+    visibility = ["//:__subpackages__"],
+)
+
+score_baselibs_stub(
+    name = "memory",
+    scope_path = "@score_baselibs//score/memory:__subpackages__",
+    visibility = ["//:__subpackages__"],
+)
+
+score_baselibs_stub(
+    name = "mw_log",
+    scope_path = "@score_baselibs//score/mw/log:__subpackages__",
     visibility = ["//:__subpackages__"],
 )
 
@@ -39,7 +87,38 @@ score_baselibs_stub(
 )
 
 score_baselibs_stub(
-    name = "bitmanipulation",
-    scope_path = "@score_baselibs//score/bitmanipulation:__subpackages__",
+    name = "result",
+    scope_path = "@score_baselibs//score/result:__subpackages__",
+    visibility = ["//:__subpackages__"],
+)
+
+score_baselibs_stub(
+    name = "safecpp",
+    scope_path = "@score_baselibs//score/language/safecpp:__subpackages__",
+    visibility = ["//:__subpackages__"],
+)
+
+score_baselibs_stub(
+    name = "scope_exit",
+    scope_path = "@score_baselibs//score/scope_exit:__subpackages__",
+    visibility = ["//:__subpackages__"],
+)
+
+score_baselibs_stub(
+    name = "static_reflection_with_serialization",
+    scope_path = "@score_baselibs//score/static_reflection_with_serialization:__subpackages__",
+    visibility = ["//:__subpackages__"],
+)
+
+score_baselibs_stub(
+    name = "string_manipulation",
+    scope_path = "@score_baselibs//score/string_manipulation:__subpackages__",
+    visibility = ["//:__subpackages__"],
+)
+
+# scope covers score/utils, score/utils/meyer_singleton, and score/utils/string_registry via __subpackages__
+score_baselibs_stub(
+    name = "utils",
+    scope_path = "@score_baselibs//score/utils:__subpackages__",
     visibility = ["//:__subpackages__"],
 )

@@ -1,0 +1,97 @@
+' *******************************************************************************
+' Copyright (c) 2026 Contributors to the Eclipse Foundation
+'
+' See the NOTICE file(s) distributed with this work for additional
+' information regarding copyright ownership.
+'
+' This program and the accompanying materials are made available under the
+' terms of the Apache License Version 2.0 which is available at
+' https://www.apache.org/licenses/LICENSE-2.0
+'
+' SPDX-License-Identifier: Apache-2.0
+' *******************************************************************************
+
+@startuml gateway_ipc_binding_class_diagram
+
+namespace score.gateway_ipc_binding {
+
+    enum MwComBindingError {
+        kLogicErrorInvalidInstanceSpecifier
+        kRuntimeErrorSomeipdServiceCreationFailed
+        kRuntimeErrorSomeipdServiceOfferFailed
+        kRuntimeErrorSomeipdServiceFindFailed
+        kLogicErrorAlreadyStarted
+        kLogicErrorInvalidServiceConfiguration
+        kLogicErrorUnknownEvent
+        kRuntimeErrorServiceSetupFailed
+        kRuntimeErrorServiceFindFailed
+        kRuntimeErrorSampleSizeMismatch
+        kRuntimeErrorSampleAllocationFailed
+    }
+
+    abstract class GatewayIpcBindingClient {
+        + {abstract} IsConnected() const noexcept : bool
+    }
+
+    abstract class GatewayIpcBindingServer {
+        + {abstract} Start() noexcept : score::details::expected<void, score::result::Error>
+    }
+
+    class FixedSizeContainer<typename T, std::size_t MaxSize> {
+        + Empty() const noexcept : bool
+    }
+
+    namespace mw_com {
+
+        enum Role {
+            kProvider
+            kConsumer
+        }
+
+        enum MwComEventId
+
+        struct EventConfig {
+            + max_payload_size : size_t
+        }
+
+        struct ServiceConfig {
+            + service_id : uint16_t
+            + instance_id : uint16_t
+            + role : score::gateway_ipc_binding::mw_com::Role
+            + max_sample_count : size_t
+        }
+
+        struct BridgedEventSize {
+            + service_id : uint16_t
+            + event_id : uint16_t
+            + max_payload_size : uint32_t
+        }
+
+        struct ServiceConfiguration
+
+        abstract class ServiceBinding {
+            + {abstract} Start() noexcept : score::details::expected<void, score::result::Error>
+        }
+
+        class ConsumerServiceBinding {
+            + Start() noexcept override : score::details::expected<void, score::result::Error>
+        }
+
+        class ProviderServiceBinding {
+            + Start() noexcept override : score::details::expected<void, score::result::Error>
+        }
+
+        class SomeipdServiceProvider {
+            + Offer() noexcept : score::details::expected<void, score::result::Error>
+        }
+
+        class SomeipdServiceConsumer {
+            + IsConnected() const noexcept : bool
+        }
+
+        ServiceBinding <|-- ConsumerServiceBinding
+        ServiceBinding <|-- ProviderServiceBinding
+    }
+}
+
+@enduml

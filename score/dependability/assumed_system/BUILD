@@ -27,6 +27,7 @@ assumed_system_requirements(
     visibility = [
         "//score/mw/com/dependability:__subpackages__",
         "//score/someip/dependability:__subpackages__",
+        "//score/someip_gateway/dependability:__subpackages__",
     ],
 )
 

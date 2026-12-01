@@ -1,0 +1,50 @@
+' *******************************************************************************
+' Copyright (c) 2026 Contributors to the Eclipse Foundation
+'
+' See the NOTICE file(s) distributed with this work for additional
+' information regarding copyright ownership.
+'
+' This program and the accompanying materials are made available under the
+' terms of the Apache License Version 2.0 which is available at
+' https://www.apache.org/licenses/LICENSE-2.0
+'
+' SPDX-License-Identifier: Apache-2.0
+' *******************************************************************************
+
+@startuml SomeipGateway_StaticDesign
+
+package someip_gateway <<SEooC>> {
+
+  component CompSocom <<component>> {
+    component socom <<unit>>
+  }
+
+  component CompGatewayIpcBinding <<component>> {
+    component gateway_ipc_binding_mw_com <<unit>>
+  }
+
+  interface SocomRuntimeApi
+  interface SocomClientConnectorApi
+  interface SocomServerConnectorApi
+  interface SocomPayloadApi
+  interface GatewayIpcBindingClientApi
+  interface GatewayIpcBindingServerApi
+  interface SomeipdServiceControlApi
+  interface MwComGenericApi
+
+  CompSocom -u- SocomRuntimeApi
+  CompSocom -u- SocomClientConnectorApi
+  CompSocom -u- SocomServerConnectorApi
+  CompSocom -u- SocomPayloadApi
+
+  CompGatewayIpcBinding -u- GatewayIpcBindingClientApi
+  CompGatewayIpcBinding -u- GatewayIpcBindingServerApi
+  CompGatewayIpcBinding -u- SomeipdServiceControlApi
+  CompGatewayIpcBinding -d-( SocomRuntimeApi
+  CompGatewayIpcBinding -d-( SocomClientConnectorApi
+  CompGatewayIpcBinding -d-( SocomServerConnectorApi
+  CompGatewayIpcBinding -d-( SocomPayloadApi
+  CompGatewayIpcBinding -d-( MwComGenericApi
+}
+
+@enduml

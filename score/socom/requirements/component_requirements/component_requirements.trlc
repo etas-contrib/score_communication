@@ -1,0 +1,44 @@
+/********************************************************************************
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation
+ *
+ * See the NOTICE file(s) distributed with this work for additional
+ * information regarding copyright ownership.
+ *
+ * This program and the accompanying materials are made available under the
+ * terms of the Apache License Version 2.0 which is available at
+ * https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ ********************************************************************************/
+package Socom
+
+import ScoreReq
+import SomeipGateway
+
+ScoreReq.CompReq CR_Socom_IdentityAndVersion {
+    description = "A SOCom client connector shall become available only for a server connector with the requested service interface identifier and service instance. The interface major version shall match, and the server minor version shall be compatible with the client minor version."
+    safety = ScoreReq.Asil.B
+    derived_from = [SomeipGateway.FEAT_SomeipServiceIdentityAndDiscovery@1]
+    version = 1
+}
+
+ScoreReq.CompReq CR_Socom_EventDelivery {
+    description = "When a SOCom client subscribes to an event, updates published by the corresponding server connector shall be delivered to that client with the published payload."
+    safety = ScoreReq.Asil.B
+    derived_from = [SomeipGateway.FEAT_SomeipEventTransport@1]
+    version = 1
+}
+
+ScoreReq.CompReq CR_Socom_ConnectorLifecycle {
+    description = "Enabling a disabled SOCom server connector shall register the service and notify matching client connectors that the service is available. Disabling or destroying an enabled server connector shall disconnect connected client connectors and notify them that the service is unavailable."
+    safety = ScoreReq.Asil.B
+    derived_from = [SomeipGateway.FEAT_SomeipServiceIdentityAndDiscovery@1]
+    version = 1
+}
+
+ScoreReq.CompReq CR_Socom_NoExceptionsAndErrorReporting {
+    description = "SOCom shall report invalid connector construction arguments, unavailable service states, and out-of-range event or method identifiers via score::Result error codes without throwing C++ exceptions."
+    safety = ScoreReq.Asil.B
+    derived_from = [SomeipGateway.FEAT_SomeipNoExceptions@1]
+    version = 1
+}
